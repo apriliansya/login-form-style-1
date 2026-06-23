@@ -1,15 +1,20 @@
+/* ===========================
+   RESET & BASE
+   =========================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    text-decoration: none;
-    list-style-type: none;
-    border: none;
-    outline: none;
-    font-family: Poppins, sans-serif;
-    color: #fff;
+    font-family: 'Poppins', sans-serif;
 }
 
+a {
+    text-decoration: none;
+}
+
+/* ===========================
+   BODY & BACKGROUND
+   =========================== */
 body {
     min-height: 100vh;
     width: 100%;
@@ -19,129 +24,297 @@ body {
     background-image: url(images/coconut-grove.jpg);
     background-size: cover;
     background-position: center;
-}
-
-.content {
-    width: 400px;
-    background: transparent;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(13px);
     padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    padding: 30px 35px;
 }
 
-.content h2 {
-    font-size: 38px;
-    font-weight: 700;
+/* ===========================
+   CARD CONTAINER
+   =========================== */
+.content {
+    width: 420px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-radius: 20px;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    padding: 38px 36px 32px;
+}
+
+/* ===========================
+   FORM HEADER
+   =========================== */
+.form-header {
     text-align: center;
+    margin-bottom: 28px;
 }
 
-.content .input-box {
+.form-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a2e;
+    letter-spacing: -0.3px;
+    margin-bottom: 4px;
+}
+
+.form-header p {
+    font-size: 14px;
+    color: #4a4a6a;
+    font-weight: 400;
+}
+
+/* ===========================
+   FIELD GROUP (label + input)
+   =========================== */
+.field-group {
+    margin-bottom: 18px;
+}
+
+.field-group label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #2d2d4e;
+    margin-bottom: 8px;
+}
+
+/* ===========================
+   INPUT BOX
+   =========================== */
+.input-box {
     position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-box input {
     width: 100%;
-    height: 55px;
-    margin: 30px 0;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1.5px solid rgba(100, 100, 180, 0.25);
+    border-radius: 12px;
+    padding: 0 46px 0 44px;
+    font-size: 14.5px;
+    color: #1a1a2e;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
 }
 
-.content .input-box input {
-    background: transparent;
-    width: 100%;
-    height: 100%;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    border-radius: 30px;
-    padding: 20px 45px 20px 20px;
-    font-size: 16px;
+.input-box input::placeholder {
+    color: #9999b5;
+    font-size: 14px;
 }
 
-input::placeholder {
-    color: #fff;
-    font-size: 16px;
+.input-box input:focus {
+    outline: none;
+    border-color: #5b5bf5;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 0 3.5px rgba(91, 91, 245, 0.18);
 }
 
-.input-box i {
+/* Left icon */
+.input-icon {
     position: absolute;
-    top: 50%;
-    right: 7%;
-    transform: translateY(-50%);
+    left: 14px;
     font-size: 18px;
-    color: #fff;
+    color: #7878b5;
+    pointer-events: none;
+    z-index: 1;
+    transition: color 0.25s;
 }
 
-.content .remember {
+.input-box:focus-within .input-icon {
+    color: #5b5bf5;
+}
+
+/* Right toggle icon */
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    font-size: 17px;
+    color: #9999b5;
+    cursor: pointer;
+    z-index: 1;
+    transition: color 0.2s;
+    user-select: none;
+}
+
+.toggle-password:hover {
+    color: #5b5bf5;
+}
+
+/* ===========================
+   REMEMBER ME & FORGOT
+   =========================== */
+.remember {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: -16px 0 16px;
+    margin-bottom: 22px;
+    margin-top: 2px;
 }
 
-.remember label input {
-    accent-color: #fff;
-    margin-right: 4px;
-}
-
-.remember a {
-    color: #fff;
-    text-decoration: none;
-    &:hover {
-        text-decoration: underline;
-    }
-}
-
-.btn {
-    display: inline-block;
-    background: #fff;
-    color: #0a2862;
-    width: 100%;
-    border-radius: 30px;
-    font-size: 16px;
-    height: 45px;
-    font-weight: 600;
-    text-align: center;
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
-    cursor: pointer;
-    margin-bottom: 30px;
-    margin-top: 16px;
-}
-
-.button {
+.remember-label {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 20px;
-    text-align: center;
-}
-
-.button a {
-    color: #fff;
-    font-size: 16px;
-    font-weight: 500;
-    text-decoration: none;
-}
-
-.button a i {
-    font-size: 20px;
-    margin-right: 8px;
-}
-
-.button a:hover {
-    opacity: 0.8;
-}
-
-input[type="checkbox"] {
-    display: inline-block;
-    width: 15px;
-    height: 15px;
+    gap: 8px;
     cursor: pointer;
 }
 
-input::-ms-reveal, input::-ms-clear {
+.remember-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #5b5bf5;
+    cursor: pointer;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.remember-label span {
+    font-size: 13.5px;
+    color: #2d2d4e;
+    font-weight: 400;
+}
+
+.forgot-link {
+    font-size: 13.5px;
+    color: #5b5bf5;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.forgot-link:hover {
+    opacity: 0.75;
+    text-decoration: underline;
+}
+
+/* ===========================
+   LOGIN BUTTON
+   =========================== */
+.btn {
+    display: block;
+    width: 100%;
+    height: 50px;
+    background: linear-gradient(135deg, #5b5bf5 0%, #7c3aed 100%);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(91, 91, 245, 0.45);
+    transition: transform 0.18s, box-shadow 0.18s, opacity 0.18s;
+    margin-bottom: 22px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 24px rgba(91, 91, 245, 0.55);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 12px rgba(91, 91, 245, 0.4);
+}
+
+/* ===========================
+   DIVIDER
+   =========================== */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(100, 100, 160, 0.3);
+}
+
+.divider span {
+    font-size: 12.5px;
+    color: #6a6a8a;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+/* ===========================
+   SOCIAL BUTTONS
+   =========================== */
+.social-buttons {
+    display: flex;
+    gap: 14px;
+}
+
+.social-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1.5px solid rgba(200, 200, 220, 0.6);
+    border-radius: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.18s, box-shadow 0.18s;
+    text-decoration: none;
+}
+
+.social-btn:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(91, 91, 245, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.social-btn i {
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.google-icon {
+    color: #ea4335;
+}
+
+.facebook-icon {
+    color: #1877f2;
+}
+
+.social-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.social-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.social-sub {
+    font-size: 10.5px;
+    color: #7a7a9a;
+    font-weight: 400;
+}
+
+/* ===========================
+   SUPPRESS BROWSER AUTOFILL UI
+   =========================== */
+input::-ms-reveal,
+input::-ms-clear {
     display: none;
 }
 
-input::-webkit-credentials-auto-fill-button, 
+input::-webkit-credentials-auto-fill-button,
 input::-webkit-clear-button,
 input::-webkit-inner-spin-button,
 input::-webkit-contacts-auto-fill-button {
@@ -150,6 +323,4 @@ input::-webkit-contacts-auto-fill-button {
     pointer-events: none;
     height: 0;
     width: 0;
-    margin: 0;
-    padding: 0;
 }
