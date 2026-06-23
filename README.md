@@ -1,4 +1,4 @@
-# Login Style 1
+# Login Form Style 1
 
 [Indonesian](#bahasa-indonesia) | [English](#english)
 
